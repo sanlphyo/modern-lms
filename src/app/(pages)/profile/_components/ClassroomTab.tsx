@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { X } from "lucide-react";
 import { getCategoryBadgeStyle } from "../../browse/course-outline-helper";
 
 interface EnrolledItem {
@@ -20,9 +21,10 @@ interface EnrolledItem {
 
 interface ClassroomTabProps {
   mockEnrolled: EnrolledItem[];
+  onUnenroll?: (id: string) => void;
 }
 
-export default function ClassroomTab({ mockEnrolled }: ClassroomTabProps) {
+export default function ClassroomTab({ mockEnrolled, onUnenroll }: ClassroomTabProps) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex items-center justify-between">
@@ -74,7 +76,7 @@ export default function ClassroomTab({ mockEnrolled }: ClassroomTabProps) {
                 </div>
                 <div className="w-full h-2 rounded-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden border border-zinc-200/20">
                   <div
-                    className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                    className="h-full rounded-full bg-blue-600 dark:bg-blue-50"
                     style={{ width: `${item.progress}%` }}
                   />
                 </div>
@@ -85,12 +87,25 @@ export default function ClassroomTab({ mockEnrolled }: ClassroomTabProps) {
                 </div>
               </div>
 
-              <Link
-                href={`/study/${item.course.id}`}
-                className="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-950/30 dark:hover:bg-blue-950/60 dark:text-blue-400 text-xs font-extrabold text-center transition-colors cursor-pointer shrink-0"
-              >
-                Resume Course
-              </Link>
+              <div className="flex flex-col gap-2">
+                <Link
+                  href={`/study/${item.course.id}`}
+                  className="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-950/30 dark:hover:bg-blue-950/60 dark:text-blue-400 text-xs font-extrabold text-center transition-colors cursor-pointer shrink-0"
+                >
+                  Resume Course
+                </Link>
+                {onUnenroll && (
+                  <button
+                    onClick={() => onUnenroll(item.course.id)}
+                    disabled={item.progress > 0}
+                    title={item.progress > 0 ? "Cannot unenroll once you have started learning" : "Unenroll from course"}
+                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:grayscale"
+                  >
+                    <X className="h-3 w-3" />
+                    Leave Course
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         ))}

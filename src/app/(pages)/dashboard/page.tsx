@@ -54,6 +54,44 @@ export default function StudentDashboardPage() {
   // Video modal player states
   const [previewLesson, setPreviewLesson] = useState<any | null>(null);
 
+  const handleUnenroll = (courseId: string) => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("modern_lms_enrollments");
+      if (saved) {
+        try {
+          const list = JSON.parse(saved);
+          const courseToUnenroll = list.find((item: any) => item.id === courseId);
+          
+          if (courseToUnenroll && courseToUnenroll.progress > 0) {
+            // This should be blocked by the UI, but for safety:
+            return;
+          }
+
+          const newList = list.filter((item: any) => item.id !== courseId);
+          localStorage.setItem("modern_lms_enrollments", JSON.stringify(newList));
+          
+          // Re-map and update state
+          const mapped = newList.map((item: any) => {
+            const courseObj = courses.find((c) => c.id === item.id);
+            return {
+              ...item,
+              course: courseObj || {
+                id: item.id,
+                title: "Introductory Syllabus Course",
+                image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+                category: "Web Development",
+                duration: "20 hours",
+              },
+            };
+          });
+          setEnrolledCourses(mapped);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+  };
+
   // Load from local storage on mount
   useEffect(() => {
     setMounted(true);
@@ -81,7 +119,7 @@ export default function StudentDashboardPage() {
           ...item,
           course: courseObj || {
             id: item.id,
-            title: "Premium Syllabus Course",
+            title: "Introductory Syllabus Course",
             image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
             category: "Web Development",
             duration: "20 hours",
@@ -149,7 +187,7 @@ export default function StudentDashboardPage() {
 
           <div className="space-y-3">
             <h2 className="text-3xl font-black text-zinc-900 dark:text-white tracking-tight leading-tight">
-              Unlock Your Premium Student Dashboard
+              Unlock Your Student Dashboard
             </h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium max-w-md mx-auto">
               Welcome to the Modern LMS Student Hub. Create an account or sign in to track study metrics, maintain active streaks, review progress timelines, and unlock accredited certifications.
@@ -282,6 +320,7 @@ export default function StudentDashboardPage() {
               onSearchChange={setSearchQuery}
               activeFilter={activeFilter}
               onFilterChange={setActiveFilter}
+              onUnenroll={handleUnenroll}
             />
 
             {/* HANDCRAFTED WEEKLY SVG ACTIVITY CHART */}

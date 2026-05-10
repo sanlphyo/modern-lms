@@ -8,7 +8,6 @@ import {
   Compass,
   LayoutDashboard,
   User,
-  Zap,
   Mail,
   GraduationCap,
   LogIn,
@@ -50,12 +49,6 @@ export default function Sidebar() {
       icon: User,
       icons: [User],
       path: "/profile",
-    },
-    {
-      name: "Upgrade",
-      icon: Zap,
-      icons: [Zap],
-      path: "/upgrade",
     },
     {
       name: "Newsletter",

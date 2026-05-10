@@ -440,14 +440,6 @@ const generateCourses = (): Course[] => {
     { name: "Mobile Apps", list: mobileCourses, kw: "mobile" }
   ];
 
-  const authors = [
-    "Alex Rivers", "Sarah Jenkins", "Sophia Sterling", "Dr. Ethan Vance", "Liam Cross",
-    "Diana Prince", "Marcus Thorne", "Elena Rostova", "Kaito Tanaka", "Amina Diop",
-    "Devon Lane", "Bessie Cooper", "Annette Black", "Robert Fox", "Albert Flores",
-    "Esther Howard", "Ronald Richards", "Guy Hawkins", "Cody Fisher", "Kathryn Murphy",
-    "Jane Cooper", "Wade Warren", "Kristin Watson", "Cameron Williamson", "Leslie Alexander"
-  ];
-
   const badges = [
     { text: "Bestseller", color: "bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 backdrop-blur-xs" },
     { text: "Trending", color: "bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/20 backdrop-blur-xs" },
@@ -493,15 +485,14 @@ const generateCourses = (): Course[] => {
 
     list.forEach((item, index) => {
       // Deterministic but varied metadata
-      const author = authors[(index + idCounter) % authors.length];
+      const author = "John Doe";
       const rating = parseFloat((4.4 + ((index * 7) % 7) * 0.1).toFixed(1)); // ratings 4.4 to 5.0
       const reviewsCount = 12 + ((index * 137) % 1800); // 12 to 1812 reviews
       const lessons = 12 + ((index * 4) % 60); // 12 to 72 lessons
       const hours = Math.round(lessons * 0.5 + ((index * 3) % 15) + 4); // 4 to ~40 hours
       const level = levels[(index + idCounter) % levels.length];
       
-      const prices = ["$19.99", "$29.99", "$39.99", "$44.99", "$49.99", "$59.99", "$79.99", "$89.99", "$99.99"];
-      const price = prices[(index * 3) % prices.length];
+      const price = "Free";
 
       const badgeObj = badges[(index * 2) % badges.length];
       const imgId = imgList[index % imgList.length];

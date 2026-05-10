@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Modern LMS - Next-Gen Learning Platform",
-  description: "A premium and beautiful learning management system platform built with Next.js, Tailwind CSS, and Clerk.",
+  description: "A beautiful learning management system platform built with Next.js, Tailwind CSS, and Clerk.",
 };
 
 export default function RootLayout({

@@ -39,22 +39,12 @@ export default function CourseEnrollmentCard({
       {/* Pricing display */}
       <div className="space-y-1">
         <span className="text-xs text-zinc-400 dark:text-zinc-500 font-extrabold block uppercase tracking-wider">
-          Single Course Enrollment
+          Unlimited Course Access
         </span>
         <div className="flex items-baseline gap-3">
-          <span className="text-3xl font-black text-zinc-900 dark:text-white">
-            {isEnrolled ? "Active" : course.price}
+          <span className="text-3xl font-black text-emerald-600 dark:text-emerald-400">
+            Free Forever
           </span>
-          {!isEnrolled && (
-            <>
-              <span className="text-xs font-semibold text-zinc-400 dark:text-zinc-500 line-through">
-                $199.99
-              </span>
-              <span className="text-xs font-black text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
-                Save 85%
-              </span>
-            </>
-          )}
         </div>
       </div>
 
@@ -94,7 +84,7 @@ export default function CourseEnrollmentCard({
             ) : (
               <>
                 <Flame className="h-4.5 w-4.5 fill-current" />
-                Enroll for {course.price}
+                Enroll for Free
               </>
             )}
           </button>
