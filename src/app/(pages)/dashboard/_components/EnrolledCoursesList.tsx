@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Search, BookOpen, CheckCircle } from "lucide-react";
+import { Search, BookOpen, CheckCircle, X } from "lucide-react";
 import { getCategoryBadgeStyle } from "../../browse/course-outline-helper";
 
 interface EnrolledCourseItem {
@@ -25,6 +25,7 @@ interface EnrolledCoursesListProps {
   onSearchChange: (q: string) => void;
   activeFilter: "all" | "progress" | "completed";
   onFilterChange: (f: "all" | "progress" | "completed") => void;
+  onUnenroll?: (id: string) => void;
 }
 
 export default function EnrolledCoursesList({
@@ -33,6 +34,7 @@ export default function EnrolledCoursesList({
   onSearchChange,
   activeFilter,
   onFilterChange,
+  onUnenroll,
 }: EnrolledCoursesListProps) {
   // Filter enrolled courses locally or use pre-filtered list
   const filteredCourses = enrolledCourses.filter((item) => {
@@ -184,16 +186,29 @@ export default function EnrolledCoursesList({
                   </div>
                 </div>
 
-                <Link
-                  href={`/study/${item.id}`}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-extrabold text-center transition-colors cursor-pointer shrink-0 ${
-                    item.progress === 100
-                      ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-600 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/45 dark:text-emerald-400"
-                      : "bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-950/30 dark:hover:bg-blue-950/60 dark:text-blue-400"
-                  }`}
-                >
-                  {item.progress === 100 ? "Review Material" : "Resume Course"}
-                </Link>
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href={`/study/${item.id}`}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-extrabold text-center transition-colors cursor-pointer shrink-0 ${
+                      item.progress === 100
+                        ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-600 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/45 dark:text-emerald-400"
+                        : "bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-950/30 dark:hover:bg-blue-950/60 dark:text-blue-400"
+                    }`}
+                  >
+                    {item.progress === 100 ? "Review Material" : "Resume Course"}
+                  </Link>
+                  {onUnenroll && (
+                    <button
+                      onClick={() => onUnenroll(item.id)}
+                      disabled={item.progress > 0}
+                      title={item.progress > 0 ? "Cannot unenroll once you have started learning" : "Unenroll from course"}
+                      className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:grayscale"
+                    >
+                      <X className="h-3 w-3" />
+                      Leave Course
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           ))}

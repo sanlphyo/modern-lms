@@ -215,8 +215,8 @@ export default function CourseDetailPage() {
                   skillsAcquired: detailedInfo.skillsGained,
                   prerequisites: detailedInfo.requirements,
                   instructor: {
-                    bio: `With over 12 years of core development experience scaling modern web architectures, ${course.author} has trained over 150k engineers globally. Focusing on clean code structures and visually elite systems design.`,
-                    avatar: `https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80`
+                    bio: `${course.author} is a lead educator with over a decade of experience in the industry. He has helped thousands of students master modern technologies through practical, project-based learning.`,
+                    avatar: `https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80`
                   }
                 }}
               />

@@ -199,7 +199,7 @@ export default function StudyPage() {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 bg-white dark:bg-zinc-950">
         {/* Top bar */}
-        <header className="h-16 flex items-center justify-between px-6 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 backdrop-blur-xl shrink-0">
+        <header className="h-16 flex items-center justify-between px-6 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 backdrop-blur-xl shrink-0 relative z-10">
           <div className="flex items-center gap-4">
             <button 
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}

@@ -101,9 +101,9 @@ export default function BrowsePage() {
   };
 
   return (
-    <div className="flex-1 w-full relative bg-linear-to-b from-zinc-50 via-white to-zinc-50 dark:from-zinc-950 dark:via-zinc-900/30 dark:to-zinc-950 transition-colors duration-500 overflow-hidden">
+    <div className="flex-1 w-full relative bg-linear-to-b from-zinc-50 via-white to-zinc-50 dark:from-zinc-950 dark:via-zinc-900/30 dark:to-zinc-950 transition-colors duration-500 overflow-hidden isolate">
       {/* Decorative Glows */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-40 dark:opacity-20">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-40 dark:opacity-20 -z-10">
         <div className="absolute top-[-15%] right-[10%] w-[600px] h-[600px] rounded-full bg-blue-500/5 dark:bg-blue-500/10 blur-3xl" />
         <div className="absolute bottom-[10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-500/5 dark:bg-indigo-500/10 blur-3xl" />
       </div>
@@ -123,16 +123,12 @@ export default function BrowsePage() {
               Unlock Your Potential. Learn from the Best.
             </h1>
             <p className="text-blue-100 text-base md:text-lg font-medium max-w-xl leading-relaxed mb-8">
-              Explore premium courses crafted by world-class industry
-              professionals. Upgrade your career today.
+              Explore courses crafted by industry professionals. Start your learning journey today.
             </p>
             <div className="flex flex-wrap gap-4">
               <button className="px-6 py-3 rounded-xl bg-white text-blue-600 hover:bg-zinc-100 font-bold text-sm shadow-md shadow-black/10 transition-all duration-300 cursor-pointer flex items-center gap-2 group">
                 Get Started
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-              <button className="px-6 py-3 rounded-xl bg-white/10 text-white hover:bg-white/15 border border-white/20 font-bold text-sm backdrop-blur-sm transition-all duration-300 cursor-pointer">
-                View Analytics
               </button>
             </div>
           </div>

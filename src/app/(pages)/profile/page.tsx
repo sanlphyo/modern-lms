@@ -44,6 +44,45 @@ export default function RedesignedProfilePage() {
   // Enrolled courses state (sync with LocalStorage)
   const [mockEnrolled, setMockEnrolled] = useState<any[]>([]);
 
+  const handleUnenroll = (courseId: string) => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("modern_lms_enrollments");
+      if (saved) {
+        try {
+          const list = JSON.parse(saved);
+          const courseToUnenroll = list.find((item: any) => item.id === courseId);
+          
+          if (courseToUnenroll && courseToUnenroll.progress > 0) {
+            return;
+          }
+
+          const newList = list.filter((item: any) => item.id !== courseId);
+          localStorage.setItem("modern_lms_enrollments", JSON.stringify(newList));
+          
+          // Re-map and update state
+          const mapped = newList.map((item: any) => {
+            const courseObj = courses.find((c) => c.id === item.id);
+            return {
+              ...item,
+              course: courseObj || {
+                id: item.id,
+                title: "Introductory Syllabus Course",
+                image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+                category: "Web Development",
+                duration: "20 hours",
+              },
+            };
+          });
+          setMockEnrolled(mapped);
+          triggerToast("Successfully unenrolled from course.", "success");
+        } catch (e) {
+          console.error(e);
+          triggerToast("Failed to unenroll from course.", "error");
+        }
+      }
+    }
+  };
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("modern_lms_enrollments");
@@ -72,7 +111,7 @@ export default function RedesignedProfilePage() {
           ...item,
           course: courseObj || {
             id: item.id,
-            title: "Premium Syllabus Course",
+            title: "Introductory Syllabus Course",
             image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
             category: "Web Development",
             duration: "20 hours",
@@ -311,7 +350,7 @@ export default function RedesignedProfilePage() {
             </div>
 
             {/* TAB PANELS RENDERING */}
-            {activeTab === "classroom" && <ClassroomTab mockEnrolled={mockEnrolled} />}
+            {activeTab === "classroom" && <ClassroomTab mockEnrolled={mockEnrolled} onUnenroll={handleUnenroll} />}
 
             {activeTab === "edit-profile" && (
               <EditProfileTab

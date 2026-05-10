@@ -82,7 +82,7 @@ export default function CourseCard({ course }: CourseCardProps) {
 
   return (
     <Link
-      href={isEnrolled ? `/study/${course.id}` : `/browse/${course.id}`}
+      href={`/browse/${course.id}`}
       className="group flex flex-col h-full rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800/80 overflow-hidden shadow-sm hover:shadow-xl dark:hover:shadow-black/20 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
     >
       {/* Course Banner Image */}
@@ -154,20 +154,19 @@ export default function CourseCard({ course }: CourseCardProps) {
           <div className="flex items-center justify-between pt-1">
             <div>
               <span className="text-xs text-zinc-400 dark:text-zinc-500 block">
-                {isEnrolled ? "Student Progress" : "Enrollment Price"}
+                Course Access
               </span>
-              <span className="text-xl font-black text-zinc-900 dark:text-white">
-                {isEnrolled ? "Active" : course.price}
+              <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                {course.price}
               </span>
             </div>
             {isEnrolled ? (
-              <button
-                onClick={handleEnroll}
-                className="px-5 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50 font-extrabold text-sm transition-all duration-300 flex items-center gap-2 group/btn cursor-pointer"
+              <span
+                className="px-5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50 font-extrabold text-sm transition-all duration-300 flex items-center gap-2"
               >
-                Go to Course
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-              </button>
+                <CheckCircle className="h-4 w-4" />
+                Enrolled
+              </span>
             ) : (
               <button
                 onClick={handleEnroll}
@@ -180,7 +179,7 @@ export default function CourseCard({ course }: CourseCardProps) {
                     Enrolling...
                   </>
                 ) : (
-                  "Enroll Course"
+                  "Enroll Free"
                 )}
               </button>
             )}
